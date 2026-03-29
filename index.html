@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alioune Gueye — Ingénieur Architecte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#0a0a08;
+  color:#ede8df;
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:#c9a96e;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+#cur-r{position:fixed;width:32px;height:32px;border:1px solid rgba(201,169,110,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+body *:is(a,button,.proj-card,.skill-pill):hover ~ #cur-r{width:52px;height:52px}
+
+:root{
+  --gold:#c9a96e;
+  --gold-dim:rgba(201,169,110,.12);
+  --gold-glow:rgba(201,169,110,.05);
+  --bg:#0a0a08;
+  --bg2:#111109;
+  --bg3:#181714;
+  --text:#ede8df;
+  --muted:#7a7368;
+  --dim:#b0a898;
+  --border:rgba(255,255,255,.05);
+  --border-g:rgba(201,169,110,.18);
+  --fd:'Cormorant Garamond',serif;
+  --fb:'Outfit',sans-serif;
+  --fm:'DM Mono',monospace;
+}
+
+/* NOISE TEXTURE */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;background:#0a0a08;z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  transition:opacity .8s ease,visibility .8s;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.l-sig{font-family:var(--fd);font-size:3.5rem;font-weight:300;color:var(--text);letter-spacing:.05em;opacity:0;animation:fadeIn .8s .3s forwards}
+.l-sub{font-family:var(--fm);font-size:.65rem;color:var(--muted);letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fadeIn .8s .7s forwards}
+.l-line{width:120px;height:1px;background:var(--border);position:relative;overflow:hidden;opacity:0;animation:fadeIn .5s .5s forwards}
+.l-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:lload 1.6s .8s ease forwards}
+@keyframes lload{to{left:100%}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.5rem 5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,padding .3s,border-bottom .4s;
+}
+nav.scrolled{
+  background:rgba(10,10,8,.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  padding:1rem 5rem;
+}
+.nav-logo{
+  font-family:var(--fd);font-size:1.4rem;font-weight:400;
+  color:var(--text);letter-spacing:.04em;font-style:italic;
+}
+.nav-logo em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:2.8rem;list-style:none}
+.nav-links a{
+  font-family:var(--fm);font-size:.65rem;letter-spacing:.18em;
+  color:var(--muted);text-decoration:none;text-transform:uppercase;
+  transition:color .25s;cursor:none;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-avail{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--fm);font-size:.6rem;color:var(--muted);letter-spacing:.12em;
+}
+.nav-avail::before{content:'';width:6px;height:6px;border-radius:50%;background:#6db87a;box-shadow:0 0 6px #6db87a;flex-shrink:0;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* SECTIONS */
+section{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 5rem}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:80px}
+.hero-left{padding:0 5rem;display:flex;flex-direction:column;justify-content:center}
+
+/* PHOTO MOBILE — cachée par défaut sur desktop */
+.hero-photo-mobile{
+  display:none;
+}
+
+.hero-eyebrow{
+  display:flex;align-items:center;gap:.75rem;
+  font-family:var(--fm);font-size:.65rem;color:var(--gold);
+  letter-spacing:.22em;text-transform:uppercase;margin-bottom:2rem;
+  opacity:0;animation:fadeUp .9s .8s forwards;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero-name{
+  font-family:var(--fd);font-size:clamp(4rem,6.5vw,6.5rem);
+  font-weight:300;line-height:.95;letter-spacing:-.01em;
+  color:var(--text);
+  opacity:0;animation:fadeUp .9s 1s forwards;
+}
+.hero-name .italic{font-style:italic;color:var(--gold)}
+.hero-title{
+  font-family:var(--fd);font-size:clamp(1.2rem,2vw,1.6rem);
+  font-weight:300;font-style:italic;color:var(--dim);
+  margin-top:1.2rem;letter-spacing:.04em;
+  opacity:0;animation:fadeUp .9s 1.2s forwards;
+}
+.hero-desc{
+  font-size:.95rem;color:var(--muted);line-height:1.8;
+  max-width:420px;margin-top:1.8rem;
+  opacity:0;animation:fadeUp .9s 1.4s forwards;
+}
+.hero-ctas{
+  display:flex;gap:1rem;margin-top:2.5rem;
+  opacity:0;animation:fadeUp .9s 1.6s forwards;
+}
+.cta-p{
+  display:inline-flex;align-items:center;gap:.65rem;
+  padding:.85rem 2rem;background:var(--gold);color:#0a0a08;
+  font-family:var(--fb);font-weight:600;font-size:.8rem;
+  letter-spacing:.06em;text-transform:uppercase;
+  border:none;border-radius:1px;cursor:none;text-decoration:none;
+  transition:box-shadow .3s,transform .2s;
+}
+.cta-p:hover{box-shadow:0 0 28px rgba(201,169,110,.35);transform:translateY(-2px)}
+.cta-g{
+  display:inline-flex;align-items:center;gap:.65rem;
+  padding:.85rem 2rem;background:transparent;color:var(--dim);
+  font-family:var(--fb);font-weight:400;font-size:.8rem;
+  letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--border-g);border-radius:1px;cursor:none;text-decoration:none;
+  transition:color .3s,border-color .3s,transform .2s;
+}
+.cta-g:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+
+/* Hero right — rendu architectural */
+.hero-right{
+  height:100vh;position:relative;overflow:hidden;
+  background:var(--bg2);border-left:1px solid var(--border);
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,169,110,.04) 0%,transparent 60%);
+}
+.arch-lines{position:absolute;inset:0}
+.hero-photo-area{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-photo-placeholder{
+  text-align:center;font-family:var(--fm);color:var(--muted);font-size:.65rem;
+  letter-spacing:.12em;
+}
+.hero-photo-placeholder .arch-icon{
+  width:100px;height:100px;margin:0 auto 1.5rem;
+  opacity:.15;
+}
+.hero-caption{
+  position:absolute;bottom:2rem;left:2rem;right:2rem;
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.hero-caption-left{font-family:var(--fm);font-size:.6rem;color:var(--muted);letter-spacing:.12em}
+.hero-caption-left strong{display:block;color:var(--dim);margin-bottom:.2rem}
+.hero-num{
+  font-family:var(--fd);font-size:6rem;font-weight:300;
+  color:rgba(201,169,110,.08);line-height:1;
+}
+
+.scroll-ind{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.75rem;
+  font-family:var(--fm);font-size:.6rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;
+  opacity:0;animation:fadeIn 1s 2.2s forwards;
+}
+.s-track{width:1px;height:56px;background:var(--border);position:relative;overflow:hidden}
+.s-track::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold);animation:sdown 1.8s 2.2s ease-in-out infinite}
+@keyframes sdown{0%{top:-100%}100%{top:100%}}
+
+/* DIVIDER */
+.div-line{height:1px;background:linear-gradient(90deg,transparent,var(--border-g),transparent);position:relative;z-index:1}
+
+/* À PROPOS */
+#about{padding:9rem 0}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:8rem;align-items:start}
+.about-left{position:sticky;top:120px}
+.s-label{font-family:var(--fm);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem}
+.s-label::before{content:'';width:24px;height:1px;background:var(--gold)}
+.s-title{font-family:var(--fd);font-size:clamp(2.5rem,4vw,3.8rem);font-weight:300;letter-spacing:-.01em;line-height:1.05;color:var(--text);margin-bottom:1rem}
+.s-title em{font-style:italic;color:var(--gold)}
+.about-right p{font-size:1rem;color:var(--dim);line-height:1.85;margin-bottom:1.4rem}
+.about-right p strong{color:var(--text);font-weight:500}
+.about-kv{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.kv{background:var(--bg2);border:1px solid var(--border);padding:1rem 1.2rem;border-radius:1px}
+.kv-k{font-family:var(--fm);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.kv-v{font-size:.9rem;color:var(--text)}
+.kv-v a{color:var(--gold);text-decoration:none}
+
+/* RÉALISATIONS */
+#projects{padding:9rem 0;background:var(--bg2)}
+#projects::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.proj-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem}
+.proj-count{font-family:var(--fd);font-size:5rem;font-weight:300;color:rgba(201,169,110,.1);line-height:1}
+
+/* Grille projets 2x2 */
+.proj-grid{display:grid !important;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--border);grid-auto-rows:minmax(380px,1fr);min-height:auto !important;opacity:1 !important;visibility:visible !important}
+.proj-card{
+  background:var(--bg2);overflow:hidden;position:relative;
+  cursor:none;transition:z-index 0s;
+}
+.proj-img{
+  width:100%;aspect-ratio:16/10;overflow:hidden;position:relative;
+  background:var(--bg3);display:block;
+}
+.proj-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.4,0,.2,1),filter .5s;
+  display:block;
+}
+.proj-card:hover .proj-img img{
+  transform:scale(1.06);
+  filter:brightness(1) saturate(1);
+}
+
+/* Overlay texte scrollable sur image */
+.proj-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,8,.97) 0%,rgba(10,10,8,.5) 50%,rgba(10,10,8,.1) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:2rem;
+  opacity:0;transition:opacity .45s;
+}
+.proj-card:hover .proj-img-overlay{opacity:1}
+.proj-overlay-tag{
+  font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.5rem;
+  transform:translateY(10px);transition:transform .45s;
+}
+.proj-overlay-desc{
+  font-size:.85rem;color:var(--dim);line-height:1.6;
+  transform:translateY(10px);transition:transform .45s .05s;
+}
+.proj-card:hover .proj-overlay-tag,
+.proj-card:hover .proj-overlay-desc{transform:none}
+
+.proj-body{padding:1.8rem 2rem}
+.proj-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.proj-tag{
+  font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.28rem .7rem;background:var(--gold-dim);color:var(--gold);border-radius:1px;
+}
+.proj-title{
+  font-family:var(--fd);font-weight:400;font-size:1.5rem;
+  color:var(--text);margin-bottom:.4rem;letter-spacing:.01em;
+}
+.proj-sub{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.proj-link{
+  font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:gap .2s;cursor:none;
+}
+.proj-link:hover{gap:.85rem}
+
+/* Numéro flottant */
+.proj-num{
+  position:absolute;top:1.2rem;right:1.5rem;
+  font-family:var(--fd);font-size:1.1rem;font-weight:300;
+  color:rgba(201,169,110,.5);
+  background:rgba(10,10,8,.7);padding:.2rem .6rem;
+  backdrop-filter:blur(8px);
+}
+
+/* COMPÉTENCES */
+#skills{padding:9rem 0}
+.skills-layout{display:grid;grid-template-columns:1fr 2fr;gap:8rem;align-items:start}
+.skills-left{position:sticky;top:120px}
+.skills-left p{font-size:.95rem;color:var(--muted);line-height:1.8;margin-top:1.2rem}
+.skills-right{display:flex;flex-direction:column;gap:3rem}
+.skill-group{}
+.skill-group-name{
+  font-family:var(--fd);font-size:1.3rem;font-weight:400;font-style:italic;
+  color:var(--text);margin-bottom:1.2rem;padding-bottom:.75rem;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.skill-group-icon{font-size:1rem;opacity:.5}
+.skill-pills{display:flex;flex-wrap:wrap;gap:.6rem}
+.skill-pill{
+  font-family:var(--fm);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.45rem 1rem;
+  border:1px solid var(--border);color:var(--dim);
+  border-radius:1px;cursor:none;
+  transition:border-color .3s,color .3s,background .3s;
+}
+.skill-pill:hover{border-color:var(--border-g);color:var(--gold);background:var(--gold-dim)}
+.skill-pill.hl{border-color:var(--border-g);color:var(--gold);background:var(--gold-dim)}
+.skill-bar-row{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem}
+.skb{display:flex;flex-direction:column;gap:.35rem}
+.skb-top{display:flex;justify-content:space-between}
+.skb-name{font-family:var(--fm);font-size:.65rem;color:var(--dim);letter-spacing:.08em}
+.skb-pct{font-family:var(--fm);font-size:.65rem;color:var(--gold)}
+.skb-track{height:1px;background:var(--border);position:relative;overflow:hidden}
+.skb-fill{position:absolute;top:0;left:0;height:100%;background:var(--gold);width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+
+/* PARCOURS */
+#experience{padding:9rem 0;background:var(--bg2)}
+#experience::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.exp-grid{display:grid;grid-template-columns:1fr 2fr;gap:8rem;margin-top:4rem}
+.exp-nav{position:sticky;top:120px}
+.exp-nav-item{
+  display:flex;align-items:center;gap:.75rem;
+  font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);padding:.6rem 0;cursor:none;
+  transition:color .25s;border-bottom:1px solid var(--border);
+}
+.exp-nav-item.active{color:var(--gold)}
+.exp-nav-item::before{content:'';width:12px;height:1px;background:currentColor;flex-shrink:0}
+.timeline{display:flex;flex-direction:column;gap:2.5rem}
+.t-item{
+  padding:2rem;background:var(--bg);border:1px solid var(--border);border-radius:1px;
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s,border-color .3s;
+}
+.t-item.visible{opacity:1;transform:none}
+.t-item::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .6s .2s}
+.t-item.visible::before{transform:scaleY(1)}
+.t-date{font-family:var(--fm);font-size:.62rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.6rem}
+.t-title{font-family:var(--fd);font-size:1.3rem;font-weight:400;color:var(--text);margin-bottom:.3rem}
+.t-org{font-size:.85rem;color:var(--muted);margin-bottom:.9rem}
+.t-desc{font-size:.9rem;color:var(--dim);line-height:1.75}
+
+/* CONTACT */
+#contact{padding:9rem 0}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:start}
+.contact-left h2{font-family:var(--fd);font-size:clamp(3rem,5vw,4.5rem);font-weight:300;line-height:1;letter-spacing:-.01em;margin-bottom:1.5rem}
+.contact-left h2 em{font-style:italic;color:var(--gold);display:block}
+.contact-left p{font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:2.5rem}
+.c-links{display:flex;flex-direction:column;gap:.75rem}
+.c-link{
+  display:flex;align-items:center;gap:1.2rem;
+  text-decoration:none;color:var(--dim);
+  padding:1rem 1.2rem;
+  border:1px solid var(--border);border-radius:1px;
+  transition:border-color .3s,color .3s,background .3s;cursor:none;
+  font-size:.9rem;
+}
+.c-link:hover{border-color:var(--border-g);color:var(--gold);background:var(--gold-dim)}
+.c-link-ico{
+  width:36px;height:36px;border:1px solid var(--border);border-radius:1px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-size:.7rem;color:var(--gold);flex-shrink:0;
+}
+.c-link-text{display:flex;flex-direction:column;gap:.15rem}
+.c-link-label{font-family:var(--fm);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.c-link-val{font-size:.88rem}
+
+/* Formulaire */
+.cf{display:flex;flex-direction:column;gap:1.1rem}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fl{font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.fi{
+  background:var(--bg2);border:1px solid var(--border);border-radius:1px;
+  color:var(--text);font-family:'Outfit',sans-serif;font-size:.9rem;
+  padding:.9rem 1.1rem;outline:none;transition:border-color .3s;cursor:none;
+  -webkit-appearance:none;
+}
+.fi:focus{border-color:var(--border-g)}
+.fi::placeholder{color:var(--muted)}
+textarea.fi{resize:vertical;min-height:150px;font-family:'Outfit',sans-serif}
+.cf-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.75rem;
+  padding:1rem 2.2rem;background:var(--gold);color:#0a0a08;
+  font-family:var(--fb);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  border:none;border-radius:1px;cursor:none;
+  transition:box-shadow .3s,transform .2s;margin-top:.5rem;width:100%;
+}
+.cf-btn:hover{box-shadow:0 0 28px rgba(201,169,110,.3);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:2.5rem 5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
+}
+.f-logo{font-family:var(--fd);font-size:1.1rem;font-style:italic;color:var(--muted)}
+.f-logo em{color:var(--gold);font-style:normal}
+.f-copy{font-family:var(--fm);font-size:.58rem;color:var(--muted);letter-spacing:.12em}
+.f-tagline{font-family:var(--fd);font-size:.9rem;font-style:italic;color:var(--muted)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s,transform .75s;height:auto !important}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+
+  /* PHOTO MOBILE — affichée sur tablette/mobile */
+  .hero-photo-mobile{
+    display:block;
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:50% 20%;
+    border:2px solid var(--border-g);
+    margin-bottom:2rem;
+    opacity:0;
+    animation:fadeIn .9s .6s forwards;
+  }
+
+  .hero-left{padding:6rem 2.5rem 4rem}
+  .about-grid,.skills-layout,.exp-grid,.contact-wrap{grid-template-columns:1fr}
+  .about-left,.skills-left,.exp-nav{position:static}
+  nav{padding:1.2rem 2.5rem}
+  nav.scrolled{padding:1rem 2.5rem}
+  .wrap{padding:0 2.5rem}
+  .proj-grid{grid-template-columns:1fr}
+  footer{padding:2rem 2.5rem;flex-direction:column;gap:1rem;text-align:center}
+}
+
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hero-name{font-size:3rem}
+  .hero-left{padding:5rem 1.5rem 3rem}
+  .wrap{padding:0 1.5rem}
+  #about,#projects,#skills,#experience,#contact{padding:6rem 0}
+
+  /* Photo légèrement plus petite sur très petit écran */
+  .hero-photo-mobile{
+    width:110px;
+    height:110px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-sig">Alioune Gueye</div>
+  <div class="l-line"></div>
+  <div class="l-sub">Ingénieur Architecte</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo"><em>A</em>lioune Gueye</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#projects">Réalisations</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Parcours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-avail">Disponible</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <img src="photo.jpg" alt="Alioune Gueye" class="hero-photo-mobile"/>
+  <div class="hero-eyebrow">Ingénieur Architecte</div>
+    <div class="hero-eyebrow">Ingénieur Architecte</div>
+    <h1 class="hero-name">
+      Alioune<br>
+      <span class="italic">Gueye</span>
+    </h1>
+    <p class="hero-title">Architecture & Calcul de Structure</p> 
+<p class="hero-desc">
+  Ingénieur et architecte en génie civil, je façonne des ouvrages d’exception où précision, esthétique et durabilité s’unissent avec exigence. 
+  Chaque projet est abordé avec une vision stratégique, une maîtrise technique pointue et un sens aigu du détail.
+  Je conçois des structures signatures, pensées pour traverser le temps et répondre aux standards les plus élevés.
+</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="cta-p">Voir mes réalisations →</a>
+      <a href="#contact" class="cta-g">Me contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Lignes architecturales SVG -->
+    <svg class="arch-lines" width="100%" height="100%" viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- Grille perspective -->
+      <line x1="300" y1="400" x2="0" y2="0" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+      <line x1="300" y1="400" x2="600" y2="0" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+      <line x1="300" y1="400" x2="0" y2="900" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+      <line x1="300" y1="400" x2="600" y2="900" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+      <line x1="300" y1="400" x2="300" y2="0" stroke="rgba(201,169,110,0.04)" stroke-width="1"/>
+      <line x1="300" y1="400" x2="0" y2="400" stroke="rgba(201,169,110,0.04)" stroke-width="1"/>
+      <line x1="300" y1="400" x2="600" y2="400" stroke="rgba(201,169,110,0.04)" stroke-width="1"/>
+      <!-- Ellipses architecturales -->
+      <ellipse cx="300" cy="400" rx="200" ry="200" fill="none" stroke="rgba(201,169,110,0.05)" stroke-width="1"/>
+      <ellipse cx="300" cy="400" rx="140" ry="140" fill="none" stroke="rgba(201,169,110,0.07)" stroke-width="1"/>
+      <ellipse cx="300" cy="400" rx="80" ry="80" fill="none" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+      <!-- Rectangle de façade stylisé -->
+      <rect x="160" y="180" width="280" height="380" fill="none" stroke="rgba(201,169,110,0.08)" stroke-width="1"/>
+      <rect x="180" y="200" width="240" height="340" fill="none" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+      <!-- Fenêtres stylisées -->
+      <rect x="200" y="240" width="80" height="100" fill="none" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+      <rect x="320" y="240" width="80" height="100" fill="none" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+      <rect x="200" y="380" width="80" height="100" fill="none" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+      <rect x="320" y="380" width="80" height="100" fill="none" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+      <!-- Porte -->
+      <rect x="255" y="470" width="90" height="90" fill="none" stroke="rgba(201,169,110,0.12)" stroke-width="1"/>
+      <!-- Point vanishing -->
+      <circle cx="300" cy="400" r="3" fill="rgba(201,169,110,0.3)"/>
+      <circle cx="300" cy="400" r="8" fill="none" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+      <!-- Cotes -->
+      <line x1="140" y1="180" x2="140" y2="560" stroke="rgba(201,169,110,0.08)" stroke-width="1" stroke-dasharray="4,6"/>
+      <line x1="135" y1="180" x2="145" y2="180" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+      <line x1="135" y1="560" x2="145" y2="560" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+    </svg>
+
+    <div class="hero-photo-area">
+      <div class="hero-photo-placeholder">
+<img src="photo.jpg" alt="Alioune Gueye — Photo de profil" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:50% 20%;border-radius:8px;"/>
+      </div>
+    </div>
+
+    <div class="hero-caption">
+      <div class="hero-caption-left">
+        <strong>Sénégal</strong>
+        Afrique de l'Ouest
+      </div>
+      <div class="hero-num">AG</div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <span>Défiler</span>
+    <div class="s-track"></div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="s-label">À propos</div>
+        <h2 class="s-title">Bâtir avec<br><em>précision</em><br>et vision.</h2>
+      </div>
+      <div class="about-right reveal rd1">
+        <p>
+          Je suis <strong>Alioune Gueye</strong>, Ingénieur Architecte passionné par la conception 
+          architecturale moderne. Mon travail se situe à l'intersection de la 
+          <strong>rigueur technique</strong> et de la <strong>créativité formelle</strong>.
+        </p>
+        <p>
+  Spécialisé dans le <strong>génie civil</strong>, j’interviens dans la 
+  <strong>conception</strong> et l’<strong>étude de projets</strong> afin de transformer 
+  les idées en réalisations concrètes. Mes compétences couvrent également le 
+  <strong>calcul de structures</strong>, la modélisation des ouvrages ainsi que la 
+  <strong>gestion et le suivi des chantiers</strong>, garantissant des projets 
+  techniques fiables et bien exécutés, de la phase d’étude jusqu’à la réalisation.
+</p>
+        <p>
+          Mon approche : écouter, concevoir avec méthode, livrer avec excellence. 
+          Chaque projet est une opportunité de repousser les limites du bâti.
+        </p>
+        <div class="about-kv">
+          <div class="kv">
+            <div class="kv-k">Localisation</div>
+            <div class="kv-v">Dakar,Senegal</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Spécialité</div>
+            <div class="kv-v">Génie Civil</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Email</div>
+            <div class="kv-v"><a href="mailto:papaalioune219@gmail.com">papaalioune219@gmail.com</a></div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Téléphone</div>
+            <div class="kv-v"><a href="tel:+221770944715">+221 77 094 47 15</a></div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Statut</div>
+            <div class="kv-v" style="color:var(--gold)">Disponible ✦</div>
+          </div>
+          <div class="kv">
+            <div class="kv-k">Logiciel phare</div>
+            <div class="kv-v">Autocad/CBS & RSA/ArchiCAD/Lumion</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- RÉALISATIONS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="proj-header reveal">
+      <div>
+        <div class="s-label">Réalisations</div>
+        <h2 class="s-title" style="font-size:clamp(2.2rem,3.5vw,3rem)">Modélisations 3D et Rendu<br><em>sur ArchiCAD et Lumion</em></h2>
+      </div>
+<div class="proj-count" id="projCount">07</div>
+    </div>
+  </div>
+
+<div class="proj-grid">
+
+    <!-- Projet 1 principal -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo1.jpg" alt="Modélisation 3D bâtiment — projet 1" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Modélisation 3D</div>
+          <div class="proj-overlay-desc">Vue en rendu 3D — conception volumétrique complète sur ArchiCAD avec détails de façade et environnement paysager.</div>
+        </div>
+        <div class="proj-num">01</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">3D</span>
+          <span class="proj-tag">Rendu</span>
+        </div>
+        <div class="proj-title">Modélisation Architecturale I</div>
+        <div class="proj-sub">Conception 3D complète · Structure, façades et aménagements intérieurs modélisés sur ArchiCAD.</div>
+        <a href="photo1.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 1 suite — angle 2 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo11.jpg" alt="Autre angle 3D projet 1" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Modélisation 3D</div>
+          <div class="proj-overlay-desc">Autre angle de vue du projet 1 pour montrer la perspective volumétrique et les détails de façade.</div>
+        </div>
+        <div class="proj-num">01b</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">3D</span>
+          <span class="proj-tag">Rendu</span>
+        </div>
+        <div class="proj-title">Modélisation Architecturale I — Suite</div>
+        <div class="proj-sub">Deuxième angle du projet pour mettre en valeur la conception 3D complète.</div>
+        <a href="photo11.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 1 suite — angle 3 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo111.jpg" alt="Troisième angle 3D projet 1" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Modélisation 3D</div>
+          <div class="proj-overlay-desc">Troisième angle de vue pour compléter la visualisation architecturale du projet 1.</div>
+        </div>
+        <div class="proj-num">01c</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">3D</span>
+          <span class="proj-tag">Rendu</span>
+        </div>
+        <div class="proj-title">Modélisation Architecturale I — Suite 2</div>
+        <div class="proj-sub">Troisième perspective pour montrer la globalité du projet.</div>
+        <a href="photo111.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 2 principal -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo2.jpg" alt="Modélisation 3D bâtiment — projet 2" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Modélisation 3D</div>
+          <div class="proj-overlay-desc">Rendu architectural haute définition — perspective extérieure avec matériaux et éclairage naturel simulés.</div>
+        </div>
+        <div class="proj-num">02</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">3D</span>
+          <span class="proj-tag">Façade</span>
+        </div>
+        <div class="proj-title">Modélisation Architecturale II</div>
+        <div class="proj-sub">Étude volumétrique et rendu de façade · Bonne approche pour une coordination complète du projet.</div>
+        <a href="photo2.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 2 suite — angle 2 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo22.jpg" alt="Autre angle 3D projet 2" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Modélisation 3D</div>
+          <div class="proj-overlay-desc">Second angle pour le projet 2 afin de montrer une autre perspective du bâtiment.</div>
+        </div>
+        <div class="proj-num">02b</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">3D</span>
+          <span class="proj-tag">Façade</span>
+        </div>
+        <div class="proj-title">Modélisation Architecturale II — Suite</div>
+        <div class="proj-sub">Deuxième angle du projet pour mieux visualiser la structure et l’implantation.</div>
+        <a href="photo22.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 2 suite — angle 3 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo222.jpg" alt="Troisième angle 3D projet 2" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Modélisation 3D</div>
+          <div class="proj-overlay-desc">Troisième angle pour compléter la présentation visuelle du projet 2.</div>
+        </div>
+        <div class="proj-num">02c</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">3D</span>
+          <span class="proj-tag">Façade</span>
+        </div>
+        <div class="proj-title">Modélisation Architecturale II — Suite 2</div>
+        <div class="proj-sub">Troisième perspective pour montrer la globalité architecturale du projet 2.</div>
+        <a href="photo222.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 3 principal -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo3.jpg" alt="Façade 3D bâtiment R+1 rendu Enscape" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Rendu Enscape</div>
+          <div class="proj-overlay-desc">Visualisation 3D de la façade d’un bâtiment R+1 réalisée sous ArchiCAD avec rendu photoréaliste via Enscape pour illustrer les volumes, matériaux et l’esthétique architecturale.</div>
+        </div>
+        <div class="proj-num">03</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Façade 3D</span>
+          <span class="proj-tag">Enscape</span>
+        </div>
+        <div class="proj-title">Rendu 3D Façade Bâtiment R+1</div>
+        <div class="proj-sub">Modélisation et rendu réaliste de la façade d’un bâtiment R+1 permettant de visualiser l’aspect architectural, les matériaux et les volumes avant la phase de construction.</div>
+        <a href="photo3.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 3 suite — angle 2 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo333.jpg" alt="Autre angle 3D projet 3" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Rendu Enscape</div>
+          <div class="proj-overlay-desc">Second angle du projet 3 pour mettre en avant la façade et la volumétrie du bâtiment.</div>
+        </div>
+        <div class="proj-num">03b</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Façade 3D</span>
+          <span class="proj-tag">Enscape</span>
+        </div>
+        <div class="proj-title">Rendu 3D Façade Bâtiment R+1 — Suite</div>
+        <div class="proj-sub">Deuxième angle pour mieux illustrer l’architecture et les volumes du projet 3.</div>
+        <a href="photo333.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 3 suite — angle 3 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo3333.jpg" alt="Troisième angle 3D projet 3" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Rendu Enscape</div>
+          <div class="proj-overlay-desc">Troisième angle pour compléter la visualisation du projet 3 et de ses façades.</div>
+        </div>
+        <div class="proj-num">03c</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Façade 3D</span>
+          <span class="proj-tag">Enscape</span>
+        </div>
+        <div class="proj-title">Rendu 3D Façade Bâtiment R+1 — Suite 2</div>
+        <div class="proj-sub">Troisième perspective pour montrer tous les détails architecturaux.</div>
+        <a href="photo3333.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 4 principal -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo4.jpg" alt="Modélisation 3D d'une mosquée avec rendu Enscape" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Mosquée 3D</div>
+          <div class="proj-overlay-desc">Modélisation architecturale 3D d’une mosquée comprenant le dôme, le minaret et les éléments architecturaux traditionnels, avec rendu réaliste permettant de visualiser l’aspect final du projet.</div>
+        </div>
+        <div class="proj-num">04</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Architecture religieuse</span>
+          <span class="proj-tag">Modélisation 3D</span>
+        </div>
+        <div class="proj-title">Modélisation 3D d’une Mosquée</div>
+        <div class="proj-sub">Conception et modélisation 3D d’une mosquée intégrant dôme, minaret et façade architecturale, avec visualisation réaliste du projet pour présenter son intégration architecturale.</div>
+        <a href="photo4.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 4 suite — angle 2 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo44.jpg" alt="Autre angle 3D projet 4" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Mosquée 3D</div>
+          <div class="proj-overlay-desc">Second angle pour montrer la mosquée sous une autre perspective et ses détails architecturaux.</div>
+        </div>
+        <div class="proj-num">04b</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Architecture religieuse</span>
+          <span class="proj-tag">Modélisation 3D</span>
+        </div>
+        <div class="proj-title">Modélisation 3D d’une Mosquée — Suite</div>
+        <div class="proj-sub">Deuxième angle pour compléter la visualisation globale du projet 4.</div>
+        <a href="photo44.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 4 suite — angle 3 -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo444.jpg" alt="Troisième angle 3D projet 4" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Mosquée 3D</div>
+          <div class="proj-overlay-desc">Troisième angle pour illustrer la totalité des volumes et de l’esthétique architecturale du projet 4.</div>
+        </div>
+        <div class="proj-num">04c</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Architecture religieuse</span>
+          <span class="proj-tag">Modélisation 3D</span>
+        </div>
+        <div class="proj-title">Modélisation 3D d’une Mosquée — Suite 2</div>
+        <div class="proj-sub">Troisième perspective pour montrer tous les détails architecturaux et volumétriques du projet.</div>
+        <a href="photo444.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 5 : Mission reconnaissance ISEP Thiés -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo5.jpg" alt="Mission de reconnaissance du site ISEP Thiés" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">Topographie · Étude de site</div>
+          <div class="proj-overlay-desc">
+            Mission de reconnaissance d’un site à l’ISEP de Thiés pour la future construction de 8 salles de classe, collecte de données terrain et observation des contraintes existantes.
+          </div>
+        </div>
+        <div class="proj-num">05</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">Topographie</span>
+          <span class="proj-tag">Reconnaissance</span>
+          <span class="proj-tag">ISEP Thiés</span>
+        </div>
+        <div class="proj-title">Reconnaissance Site ISEP Thiés</div>
+        <div class="proj-sub">
+          Étude du terrain pour la planification d’une construction scolaire de 8 salles, identification des contraintes et préparation des levés topographiques.
+        </div>
+        <a href="photo5.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 6 : Visite guidée construction -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo6.jpg" alt="Visite guidée d’un bâtiment en construction" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">Topographie · Apprentissage terrain</div>
+          <div class="proj-overlay-desc">
+            Accompagnement par le personnel technique pour observer la construction existante et comprendre les méthodes et techniques employées sur site.
+          </div>
+        </div>
+        <div class="proj-num">06</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">Topographie</span>
+          <span class="proj-tag">Visite terrain</span>
+          <span class="proj-tag">Construction</span>
+        </div>
+        <div class="proj-title">Observation Construction</div>
+        <div class="proj-sub">
+          Visite guidée du site existant pour observer les techniques de construction et analyser les éléments structurels en place.
+        </div>
+        <a href="photo6.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Projet 7 : Levé avec niveau optique -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo7.jpg" alt="Levé topographique avec appareil de niveau optique" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">Topographie · Levé Terrain</div>
+          <div class="proj-overlay-desc">
+            Levé topographique réalisé avec un niveau optique pour collecter des données précises d’altitude et de planimétrie sur le terrain.
+          </div>
+        </div>
+        <div class="proj-num">07</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">Topographie</span>
+          <span class="proj-tag">Niveau optique</span>
+          <span class="proj-tag">Levé terrain</span>
+        </div>
+        <div class="proj-title">Levé Topographique avec Niveau Optique</div>
+        <div class="proj-sub">
+          Collecte précise de données topographiques sur site à l’aide d’un niveau optique pour cartographie et préparation des travaux.
+        </div>
+        <a href="photo7.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <!-- Nouveau Projet 8: Daara Moderne -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo12.jpg" alt="Daara Moderne 3D Enscape - vue principale" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Enscape · 3D</div>
+          <div class="proj-overlay-desc">Vue principale en rendu 3D d'un Daara moderne réalisé sur Enscape, avec architecture traditionnelle revisitée et matériaux contemporains.</div>
+        </div>
+        <div class="proj-num">08</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Enscape</span>
+          <span class="proj-tag">Architecture religieuse</span>
+        </div>
+        <div class="proj-title">Daara Moderne 3D Enscape</div>
+        <div class="proj-sub">Conception 3D d'un Daara moderne fusionnant tradition et modernité, rendu photoréaliste via Enscape.</div>
+        <a href="photo12.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo13.jpg" alt="Daara Moderne 3D Enscape - vue secondaire" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Enscape · 3D</div>
+          <div class="proj-overlay-desc">Vue secondaire mettant en valeur les volumes et l'éclairage naturel du Daara moderne.</div>
+        </div>
+        <div class="proj-num">08b</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Enscape</span>
+          <span class="proj-tag">3D</span>
+        </div>
+        <div class="proj-title">Daara Moderne — Suite</div>
+        <div class="proj-sub">Deuxième angle pour illustrer la volumétrie et l'intégration paysagère.</div>
+        <a href="photo13.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="photo14.jpg" alt="Daara Moderne 3D Enscape - vue tertiaire" loading="lazy"/>
+        <div class="proj-img-overlay">
+          <div class="proj-overlay-tag">ArchiCAD · Enscape · 3D</div>
+          <div class="proj-overlay-desc">Troisième perspective complète pour visualiser l'ensemble architectural du projet.</div>
+        </div>
+        <div class="proj-num">08c</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">ArchiCAD</span>
+          <span class="proj-tag">Enscape</span>
+          <span class="proj-tag">Rendu</span>
+        </div>
+        <div class="proj-title">Daara Moderne — Suite 2</div>
+        <div class="proj-sub">Vue finale montrant tous les détails architecturaux et esthétiques.</div>
+        <a href="photo14.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+      </div>
+    </div>
+
+    <div class="proj-card"> 
+  <div class="proj-img">
+    <img src="photo10.jpg" alt="Projet de rénovation Banque Islamique" loading="lazy"/>
+    <div class="proj-img-overlay">
+      <div class="proj-overlay-tag">Suivi de chantier · Architecture</div>
+      <div class="proj-overlay-desc">Projet de Rénovation d’une Banque Islamique à Cité Keur Gorgui.</div>
+    </div>
+    <div class="proj-num">11</div>
+  </div>
+  <div class="proj-body">
+    <div class="proj-tags">
+      <span class="proj-tag">Rénovation</span>
+      <span class="proj-tag">Banque</span>
+      <span class="proj-tag">Chantier</span>
+    </div>
+    <div class="proj-title">Rénovation Banque Islamique</div>
+    <div class="proj-sub">Supervision et analyse des plans sur site à Cité Keur Gorgui.</div>
+    <a href="photo10.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+  </div>
+</div>
+
+<div class="proj-card"> 
+  <div class="proj-img">
+    <img src="isep.jpg" alt="Visite de site ISEP" loading="lazy"/>
+    <div class="proj-img-overlay">
+      <div class="proj-overlay-tag">Visite technique · Chantier</div>
+      <div class="proj-overlay-desc">Visite site à ISEP.</div>
+    </div>
+    <div class="proj-num">12</div>
+  </div>
+  <div class="proj-body">
+    <div class="proj-tags">
+      <span class="proj-tag">Visite</span>
+      <span class="proj-tag">ISEP</span>
+      <span class="proj-tag">Terrain</span>
+    </div>
+    <div class="proj-title">Visite de site ISEP</div>
+    <div class="proj-sub">Observation et analyse technique du site dans le cadre du projet.</div>
+    <a href="isep.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+  </div>
+</div>
+
+<div class="proj-card"> 
+  <div class="proj-img">
+    <img src="leve.jpg" alt="Levées topographiques terrain" loading="lazy"/>
+    <div class="proj-img-overlay">
+      <div class="proj-overlay-tag">Topographie · Terrain</div>
+      <div class="proj-overlay-desc">Descente sur terrain pour des levées topographiques accompagnés par les topographes.</div>
+    </div>
+    <div class="proj-num">13</div>
+  </div>
+  <div class="proj-body">
+    <div class="proj-tags">
+      <span class="proj-tag">Topographie</span>
+      <span class="proj-tag">Terrain</span>
+      <span class="proj-tag">Levés</span>
+    </div>
+    <div class="proj-title">Levées topographiques</div>
+    <div class="proj-sub">Collecte de données sur le terrain pour l’analyse et la modélisation.</div>
+    <a href="leve.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+  </div>
+</div>
+
+<div class="proj-card"> 
+  <div class="proj-img">
+    <img src="bureau.jpg" alt="Montage dossier projet R+1" loading="lazy"/>
+    <div class="proj-img-overlay">
+      <div class="proj-overlay-tag">Bureau · Conception</div>
+      <div class="proj-overlay-desc">Une journée au bureau pour le montage de dossier d’un projet R+1.</div>
+    </div>
+    <div class="proj-num">14</div>
+  </div>
+  <div class="proj-body">
+    <div class="proj-tags">
+      <span class="proj-tag">Conception</span>
+      <span class="proj-tag">R+1</span>
+      <span class="proj-tag">Dossier</span>
+    </div>
+    <div class="proj-title">Montage dossier R+1</div>
+    <div class="proj-sub">Préparation technique et administrative d’un projet de construction.</div>
+    <a href="bureau.jpg" class="proj-link" target="_blank">Voir en plein écran →</a>
+  </div>
+</div>
+
+   
+
+  </div>
+</section>
+
+
+<div class="div-line"></div>
+
+<!-- COMPÉTENCES -->
+<section id="skills">
+  <div class="wrap">
+    <div class="skills-layout">
+      <div class="skills-left reveal">
+    <div class="s-label">Compétences</div>
+    <h2 class="s-title">Mon<br>arsenal<br><em>technique.</em></h2>
+    <p>De l’étude des structures à la gestion de chantier, je maîtrise les outils et méthodes du génie civil moderne.</p>
+</div>
+<div class="skills-right">
+
+        <div class="skill-group reveal rd1">
+  <div class="skill-group-name">Logiciels de Travail<span class="skill-group-icon">⬡</span></div>
+  <div class="skill-pills">
+    <span class="skill-pill hl">ArchiCAD</span>
+    <span class="skill-pill hl">AutoCAD</span>
+    <span class="skill-pill hl">RSA</span>
+    <span class="skill-pill">CBS</span>
+    <span class="skill-pill">Lumion</span>
+    <span class="skill-pill">Excel</span>
+    <span class="skill-pill">Word</span>
+  </div>
+
+  <div class="skill-bar-row">
+    <div class="skb">
+      <div class="skb-top"><span class="skb-name">ArchiCAD</span><span class="skb-pct">92%</span></div>
+      <div class="skb-track"><div class="skb-fill" data-w="92"></div></div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top"><span class="skb-name">AutoCAD</span><span class="skb-pct">95%</span></div>
+      <div class="skb-track"><div class="skb-fill" data-w="85"></div></div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top"><span class="skb-name">RSA</span><span class="skb-pct">80%</span></div>
+      <div class="skb-track"><div class="skb-fill" data-w="80"></div></div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top"><span class="skb-name">CBS</span><span class="skb-pct">80%</span></div>
+      <div class="skb-track"><div class="skb-fill" data-w="75"></div></div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top"><span class="skb-name">Lumion / Rendu 3D</span><span class="skb-pct">90%</span></div>
+      <div class="skb-track"><div class="skb-fill" data-w="78"></div></div>
+    </div>
+    
+    <div class="skb">
+      <div class="skb-top"><span class="skb-name">Excel</span><span class="skb-pct">70%</span></div>
+      <div class="skb-track"><div class="skb-fill" data-w="90"></div></div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top"><span class="skb-name">Word</span><span class="skb-pct">70%</span></div>
+      <div class="skb-track"><div class="skb-fill" data-w="88"></div></div>
+    </div>
+
+  </div>
+</div>
+
+        <div class="skill-group reveal rd2">
+  <div class="skill-group-name">Génie civil <span class="skill-group-icon">⬡</span></div>
+  
+  <div class="skill-pills">
+    <span class="skill-pill hl">Études de structures</span>
+    <span class="skill-pill hl">Calculs béton armé</span>
+    <span class="skill-pill">Dimensionnement</span>
+    <span class="skill-pill">Lecture de plans</span>
+    <span class="skill-pill">Suivi de chantier</span>
+    <span class="skill-pill">Topographie</span>
+  </div>
+
+  <div class="skill-bar-row">
+    <div class="skb">
+      <div class="skb-top">
+        <span class="skb-name">Études de structures</span>
+        <span class="skb-pct">88%</span>
+      </div>
+      <div class="skb-track">
+        <div class="skb-fill" data-w="88"></div>
+      </div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top">
+        <span class="skb-name">Calculs béton armé</span>
+        <span class="skb-pct">85%</span>
+      </div>
+      <div class="skb-track">
+        <div class="skb-fill" data-w="85"></div>
+      </div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top">
+        <span class="skb-name">Suivi de chantier</span>
+        <span class="skb-pct">95%</span>
+      </div>
+      <div class="skb-track">
+        <div class="skb-fill" data-w="82"></div>
+      </div>
+    </div>
+
+    <div class="skb">
+      <div class="skb-top">
+        <span class="skb-name">Topographie</span>
+        <span class="skb-pct">80%</span>
+      </div>
+      <div class="skb-track">
+        <div class="skb-fill" data-w="80"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <div class="skill-group reveal rd3">
+          <div class="skill-group-name">Gestion de projet <span class="skill-group-icon">⬡</span></div>
+          <div class="skill-pills">
+            <span class="skill-pill">Suivi de chantier</span>
+            <span class="skill-pill">Métrés & devis</span>
+            <span class="skill-pill">MS Project</span>
+            <span class="skill-pill">Normes HQE</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- PARCOURS -->
+<section id="experience">
+  <div class="wrap">
+    <div class="s-label reveal">Parcours</div>
+    <h2 class="s-title reveal" style="margin-bottom:0">Formation &<br><em>Expérience</em></h2>
+    <div class="exp-grid">
+
+      <div class="exp-nav reveal">
+        <div class="exp-nav-item active">Formation académique</div>
+        <div class="exp-nav-item">Expérience pratique</div>
+        <div class="exp-nav-item">Projets & réalisations</div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- Formation académique -->
+        <div class="t-item">
+          <div class="t-date">2022 - 2025</div>
+          <div class="t-title">Licence en Génie Civil</div>
+          <div class="t-org">Université / IPG ISTI — Sénégal</div>
+          <div class="t-desc">
+            Formation en génie civil axée sur l’étude des structures, la mécanique des sols,
+            le béton armé, le dessin technique et la gestion de projets de construction.
+            Acquisition de compétences en conception d’ouvrages, suivi de chantier
+            et utilisation d’outils techniques liés au domaine du BTP.
+          </div>
+        </div>
+
+        <!-- Expériences professionnelles -->
+        <div class="t-item">
+          <div class="t-date">Juin 2025 – Août 2025</div>
+          <div class="t-title">Stagiaire Technicien Supérieur</div>
+          <div class="t-org">BETIK CONSTRUCTIONS — UACD 2</div>
+          <div class="t-desc">
+            Participation aux activités techniques du bureau d’études et de suivi de chantier :
+            réalisation et lecture de plans techniques, appui aux travaux de métrés,
+            participation au suivi des travaux sur le terrain et assistance à la coordination
+            des équipes dans le cadre des projets de construction.
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date">Septembre 2024 – Novembre 2024</div>
+          <div class="t-title">Chef de Chantier - Projet d'Aménagement d'une Agence de Banque BIS</div>
+          <div class="t-org">ETABLISSEMENT MODOU GUEYE ETM — Guediawaye, DK, Senegal</div>
+          <div class="t-desc">
+            <ul>
+              <li>Supervision de l'avancement des travaux et respect des délais fixés</li>
+              <li>Participation active aux réunions de suivi de chantier</li>
+              <li>Coordination des équipes de travail sur le chantier</li>
+              <li>Gestion des approvisionnements en matériaux et équipements nécessaires du gros oeuvre</li>
+              <li>Communication régulière avec les différents intervenants (clients, fournisseurs, sous-traitants)</li>
+              <li>Résolution des problèmes techniques et organisationnels rencontrés</li>
+              <li>Respect des normes de sécurité et de qualité sur le chantier</li>
+              <li>Planification et suivi des travaux du gros oeuvre selon le cahier des charges</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date">Avril 2024 – Mai 2024</div>
+          <div class="t-title">Stagiaire - Projet de Bâtiment Usage Habitation</div>
+          <div class="t-org">Entreprise TAP BTP — Guediawaye</div>
+          <div class="t-desc">
+            <ul>
+              <li>Suivi des normes de sécurité et de qualité sur les chantiers</li>
+              <li>Coordination avec les équipes de travail</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date">Décembre 2023</div>
+          <div class="t-title">État des lieux d'un projet R+8</div>
+          <div class="t-org">Entreprise BTP GO-GROUP— Dakar, Senegal</div>
+          <div class="t-desc">
+            <ul>
+              <li>Réalisation de l'état des lieux du projet R+8 à Liberté 6, inspection de chaque étage à partir du 5e</li>
+              <li>Identification des éventuels défauts de construction ou de finition et rédaction de rapports détaillés pour les propriétaires et promoteurs</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Formation continue -->
+        <div class="t-item">
+          <div class="t-date">En continu</div>
+          <div class="t-title">Spécialisation Génie Civil</div>
+          <div class="t-org">Formation continue</div>
+          <div class="t-desc">
+            Maîtrise approfondie des logiciels 2D et 3D, 
+            les rendus photo-réalistes 
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div class="contact-left reveal">
+        <div class="s-label">Contact</div>
+        <h2>Parlons de<br><em>votre projet.</em></h2>
+        <p>
+          Disponible pour des collaborations, projets de conception architecturale 
+          ou missions de modélisation 3D. Contactez-moi directement.
+        </p>
+        <div class="c-links">
+          <a href="mailto:papaalioune219@gmail.com" class="c-link">
+            <div class="c-link-ico">✉</div>
+            <div class="c-link-text">
+              <span class="c-link-label">Email</span>
+              <span class="c-link-val">papaalioune219@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:+221770944715" class="c-link">
+            <div class="c-link-ico">☏</div>
+            <div class="c-link-text">
+              <span class="c-link-label">Téléphone / WhatsApp</span>
+              <span class="c-link-val">+221 77 094 47 15</span>
+            </div>
+          </a>
+         <a href="https://tiktok.com/@gueyearchitecte" class="c-link" target="_blank">
+  <div class="c-link-ico">
+    <!-- Icône TikTok SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24" height="24" fill="currentColor">
+      <path d="M32.5 6.75v14.08c-1.05-.05-2.11-.2-3.13-.46-.25-.06-.49-.13-.73-.2-.01-2.3-.01-4.6-.01-6.9-1.7.02-3.38-.42-4.86-1.26v13.5c0 5.65-4.59 10.24-10.24 10.24-5.65 0-10.24-4.59-10.24-10.24s4.59-10.24 10.24-10.24c.88 0 1.74.11 2.57.32v4.6c-.73-.1-1.49-.16-2.27-.16-4.27 0-7.73 3.46-7.73 7.73S13.86 36 18.13 36c4.27 0 7.73-3.46 7.73-7.73V12.64c2.26 1.31 4.97 2.03 7.74 2.1z"/>
+    </svg>
+  </div>
+  <div class="c-link-text">
+    <span class="c-link-label">TikTok</span>
+    <span class="c-link-val">Ingénieur Architecte</span>
+  </div>
+</a>
+        </div>
+      </div>
+
+      <div class="reveal rd1">
+        <form class="cf" onsubmit="handleSend(event)">
+          <div class="fg">
+            <label class="fl">Nom complet</label>
+            <input type="text" class="fi" placeholder="Jean Dupont" required/>
+          </div>
+          <div class="fg">
+            <label class="fl">Email</label>
+            <input type="email" class="fi" placeholder="jean@example.com" required/>
+          </div>
+          <div class="fg">
+            <label class="fl">Sujet</label>
+            <input type="text" class="fi" placeholder="Conception / Modélisation / Collaboration"/>
+          </div>
+          <div class="fg">
+            <label class="fl">Votre message</label>
+            <textarea class="fi" placeholder="Décrivez votre projet ou votre besoin..." required></textarea>
+          </div>
+          <button type="submit" class="cf-btn" id="sbtn">Envoyer le message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo"><em>A</em>lioune Gueye</div>
+  <div class="f-tagline">Ingénieur Architecte · ArchiCAD</div>
+  <div class="f-copy">© 2026 Alioune Gueye. Tous droits réservés.</div>
+</footer>
+
+<script>
+/* LOADER */
+document.addEventListener('DOMContentLoaded', updateProjCount);
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hide'),2200); updateProjCount();});
+
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+
+// Update project count dynamically
+function updateProjCount() {
+  const count = document.querySelectorAll('.proj-card').length;
+  document.getElementById('projCount').textContent = count.toString().padStart(2,'0');
+}
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick)})();
+document.querySelectorAll('a,button,.proj-card,.skill-pill,.c-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(201,169,110,.6)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(201,169,110,.35)'});
+});
+
+/* NAV SCROLL */
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* REVEAL */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.skb-fill').forEach(b=>{setTimeout(()=>b.style.width=b.dataset.w+'%',200)});
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.t-item').forEach(el=>ro.observe(el));
+
+/* SKILL BARS via skill-group observer */
+document.querySelectorAll('.skill-group').forEach(g=>{
+  const o=new IntersectionObserver(en=>{
+    en.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.skb-fill').forEach(b=>{setTimeout(()=>b.style.width=b.dataset.w+'%',300)});o.unobserve(e.target)}});
+  },{threshold:.3});
+  o.observe(g);
+});
+
+/* FORM */
+function handleSend(e){
+  e.preventDefault();
+  const b=document.getElementById('sbtn');
+  b.textContent='Message envoyé ✓';
+  b.style.background='#3a6b3e';
+  setTimeout(()=>{b.textContent='Envoyer le message →';b.style.background='var(--gold)';e.target.reset()},3500);
+}
+</script>
+</body>
+</html>
